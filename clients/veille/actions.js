@@ -1,9 +1,12 @@
+import {metadata} from './research.js';
 'use strict';
 export function bind(signal,change) {
 	const root = document.querySelector('#research');
 	const papers = root?.querySelector('.papers');
 	if (!papers) return;
-	for (const b of root.querySelectorAll('.change')) {
+	const attach=cards=>{
+ const get=selector=>cards.flatMap(card=>[...card.querySelectorAll(selector)]);
+ for (const b of get('.change')) {
 		b.hidden = false;
 		b.onclick = async () => {
 			const state = b.dataset.state === '1' ? '0' : '1';
@@ -11,27 +14,16 @@ export function bind(signal,change) {
 			try {
 				await change({id:b.dataset.id,kind:b.dataset.kind,state});
 				b.dataset.state = state;
-				b.textContent = state === '1' ? b.dataset.on : b.dataset.off;
+				b.title = state === '1' ? b.dataset.on : b.dataset.off; b.setAttribute('aria-label',b.title);
 			} catch {
-				b.textContent = b.dataset.error;
+				b.title=b.dataset.error; b.setAttribute('aria-label',b.title); root.querySelector('#status').textContent=b.title;
 			} finally {
 				b.disabled = false;
 			}
 		};
 	}
-	const toggle = root.querySelector('#switch-view');
-	toggle.hidden = false;
-	try { toggle.value = localStorage.getItem('strates.' + root.dataset.folder) || 'cards'; } catch {}
-	const layout = () => {
-		papers.className = 'papers ' + (toggle.value === 'list' ? 'compact' : toggle.value);
-	};
-	toggle.onchange = () => {
-		layout();
-		try { localStorage.setItem('strates.' + root.dataset.folder, toggle.value); } catch {}
-	};
-	layout();
 	if (navigator.clipboard) {
-		for (const b of root.querySelectorAll('.copy')) {
+		for (const b of get('.copy')) {
 			b.hidden = false;
 			b.onclick = async () => {
 				const code = b.closest('article').querySelector('code');
@@ -47,6 +39,22 @@ export function bind(signal,change) {
 			};
 		}
 	}
+	
+ };
+ attach([...papers.children]);
+ papers.addEventListener('added',event=>attach(event.detail),{signal});
+ const toggle = root.querySelector('#switch-view');
+	toggle.hidden = false;
+	toggle.value='panorama';
+ try { toggle.value = localStorage.getItem('strates.layout09') || 'panorama'; } catch {}
+	const layout = () => {
+		papers.className = 'papers ' + (toggle.value === 'list' ? 'compact' : toggle.value);
+	};
+	toggle.onchange = () => {
+		layout();
+		try { localStorage.setItem('strates.layout09', toggle.value); } catch {}
+	};
+	layout();
 	const selected = () => {
 		const checked = [...papers.querySelectorAll('.pick:checked')];
 		return checked.length ? checked.map(n => n.closest('article')) : papers.querySelectorAll('article');
@@ -97,55 +105,22 @@ export function bind(signal,change) {
 		};
 		for (const paper of selected()) {
 			const text = selector => paper.querySelector(selector)?.textContent || '';
-			add('TY', text('code') ? 'JOUR' : 'GEN');
+			const item=metadata.get(paper)||{},science=item.science||{};
+   add('TY', item.doi ? 'JOUR' : 'GEN');
+   for(const [tag,k] of [['VL','volume'],['IS','issue'],['PB','publisher'],['SN','issn']]){
+    if(science[k])add(tag,String(science[k]));
+   }
+   if(item.pdf)add('L1',item.pdf);
+   for(const group of item.groups||[])add('KW',group);
 			add('TI', text('h2'));
 			add('JO', text('small span'));
 			add('PY', text('time').slice(0, 4));
 			for (const author of text('.authors').split('; ')) add('AU', author);
-			add('DO', text('code'));
-			add('AB', text('.abstract'));
-			add('UR', paper.querySelector('h2 a')?.href);
+			add('DO', item.doi||text('code'));
+			add('AB', item.crossref||text('.abstract'));
+			add('UR', paper.querySelector('.external')?.href);
 			lines.push('ER  - ', '');
 		}
-		download(lines.join('\r\n'), 'application/x-research-info-systems', 'FreshRSS.ris');
+		download(lines.join('\r\n'), 'application/x-research-info-systems', 'Strates-Zotero.ris');
 	};
-	if (!window.speechSynthesis) return;
-	const synth = window.speechSynthesis;
-	let active;
-	const stop = () => {
-		if (!active) return;
-		active.textContent = active.dataset.start;
-		active = null;
-		synth.cancel();
-	};
-	window.addEventListener('pagehide', stop, {signal});
-	signal.addEventListener('abort',stop,{once:true});
-	const voices = () => {
-		const local = synth.getVoices().filter(v => v.localService);
-		const voice = local.find(v => v.lang.slice(0, 2) === document.documentElement.lang.slice(0, 2)) || local[0];
-		for (const b of root.querySelectorAll('.speak')) {
-			b.hidden = !voice;
-			b.onclick = () => {
-				const same = active === b;
-				stop();
-				if (same || !voice) return;
-				const paper = b.closest('article');
-				const utterance = new SpeechSynthesisUtterance([...paper.querySelectorAll('h2,.abstract')].map(n => n.textContent).join('. '));
-				utterance.voice = voice;
-				utterance.lang = voice.lang;
-				active = b;
-				b.dataset.start = b.textContent;
-				b.textContent = b.dataset.stop;
-				utterance.onend = utterance.onerror = () => {
-					if (active === b) {
-						b.textContent = b.dataset.start;
-						active = null;
-					}
-				};
-				synth.speak(utterance);
-			};
-		}
-	};
-	synth.addEventListener('voiceschanged', voices, {signal});
-	voices();
-}
+	}

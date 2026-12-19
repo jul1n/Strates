@@ -3,33 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08594e">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: https:; media-src https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.dailymotion.com; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Strates · Veille</title>
 <link rel="manifest" href="./app.webmanifest">
 <link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./app.css">
 <script type="module" src="./app.js"></script>
 </head>
-<body><main id="research">
-<header><strong><img src="./icon.svg" width="36" height="36" alt="">Strates</strong>
-<a id="fresh">FreshRSS ↗</a><button hidden id="install" data-t="install"></button>
-<button id="lang"></button><button id="refresh" data-t="retry"></button>
-<form method="post" id="logout" hidden><input name="_csrf" type="hidden"><button data-t="logout"></button></form></header>
-<nav class="spaces"></nav>
-<div class="desk">
-<aside><h1></h1>
-<form id="filters">
-<input type="search" name="q" maxlength="256" data-t="rssquery">
-<select name="folder" data-t="all"></select>
-<select name="mode" hidden data-t="find"><option value="literal" data-t="literal"></option><option value="words" data-t="lexical"></option></select>
-<input name="year" type="number" min="1000" max="9998" data-t="year" hidden>
-<label hidden><input type="checkbox" name="doiOnly" value="1"><span data-t="doiOnly"></span></label>
-<select name="chron" data-t="order"><option value="recent" data-t="recent"></option><option value="old" data-t="old"></option></select>
-<button class="btn btn-important" data-t="find"></button><button type="reset" data-t="clear"></button>
-</form>
-<details id="device">
+<body><section id="guest" hidden>
+ <div class="welcome"><canvas aria-hidden="true"></canvas><div class="brand"><img src="icon.svg" width="38" height="38" alt="">Strates</div><div role="heading" aria-level="1" data-t="welcome"></div><p data-t="motto"></p></div>
+ <div class="pairs">
+ <form id="signin" method="post">
+ <h2 data-t="connectMe"></h2>
+ <label><span data-t="account"></span><input name="username" autocomplete="username" required></label>
+ <label><span data-t="password"></span><input type="password" name="passwordPlain" autocomplete="current-password" required></label>
+ <label><input type="checkbox" name="keep_logged_in" value="1"> <span data-t="stay"></span></label>
+ <button class="btn-important" data-t="openFeed"></button><p role="status" id="authMsg"></p>
+ <button type="button" id="guestOffline" data-t="deviceTab" hidden></button>
+ <a id="native" target="_blank" rel="noopener">FreshRSS ↗</a><button type="button" id="checkLogin" data-t="retry"></button>
+ </form>
+ <div class="samples"><h3 data-t="demoTitle"></h3><div id="examples"></div></div>
+ </div>
+</section>
+<main id="research">
+<div class="top">
+<button id="brand" aria-expanded="false" aria-label="Menu Strates"><img src="./icon.svg" width="36" height="36" alt=""><span>Strates</span></button>
+<button id="mini" hidden></button><form id="filters"><div class="search"><button data-icon="search" data-t="find"></button><input type="search" name="q" maxlength="256" data-t="rssquery">
+<div id="helpWrap"><button id="help" type="button" aria-expanded="false" aria-controls="tips">?</button><div id="tips" role="tooltip"><strong data-t="tipsTitle"></strong><p id="commands"></p></div></div></div></form>
+<button id="refresh" data-t="retry" data-icon="refresh"></button>
+<details class="pop"><summary data-icon="settings" data-t="menu"></summary><div><a id="fresh">FreshRSS ↗</a><button hidden id="install" data-t="install"></button>
+<button id="checkVersion"></button><button id="dashboard" data-t="dashboard"></button><button id="guideBtn" data-t="guide"></button><button id="prefsBtn" data-t="prefs"></button><button id="inviteBtn" hidden data-t="invite"></button><button id="images"></button><button id="lang"></button><form method="post" id="logout" hidden><input name="_csrf" type="hidden"><button data-t="logout"></button></form></div></details></div>
+<div class="desk"><button id="shade" aria-label="Fermer"></button><aside><button id="hideMenu" data-icon="close" data-t="close"></button><h3 data-t="nav"></h3><nav class="spaces"></nav>
+<button id="addFeed" class="btn-important" data-t="addFeed"></button><button id="bringBtn" data-t="bring"></button><button id="queueBtn" data-t="queue"></button><div id="subscriptions"></div><details id="device">
 <summary data-t="device"></summary>
 <p data-t="privateHelp"></p><form id="unlock">
 <p data-t="hint"></p>
@@ -42,7 +49,7 @@
 </details><p role="status" id="storage"></p>
 <div id="mine" hidden>
 <details><summary data-t="queries"></summary>
-<form id="searches"><input required maxlength="60" data-t="title"><button data-t="saveCurrent"></button></form>
+<p data-t="smartHelp"></p><form id="searches"><input required maxlength="60" data-t="title"><button data-t="saveCurrent"></button></form>
 <div id="savedQueries"></div></details>
 <details><summary data-t="rules"></summary>
 <p data-t="ruleHelp"></p>
@@ -50,14 +57,74 @@
 <div id="savedRules"></div></details></div>
 <p class="keys" data-t="shortcuts"></p></aside>
 <div class="stream">
-<div class="actions" hidden><select id="switch-view" data-t="layout"></select>
-<button id="save" hidden data-t="save"></button><button id="remove" hidden data-t="remove"></button>
-<button id="offline" data-t="offline"></button><button id="export-ris" data-t="ris"></button></div>
-<p id="export-scope" data-t="scope" hidden></p>
+<div class="hero"><div id="date"></div><h1></h1><p id="context" hidden></p><p id="status" role="status"></p></div>
+<button id="listenList"><span data-icon="phones" data-t="queue"></span><span data-t="queue"></span><b>0</b></button>
+<div class="bar"><div id="states"></div><strong data-t="latest"></strong><b id="count"></b>
+<button id="filterButton" data-icon="filters" data-t="filters" aria-expanded="false"></button>
+<div class="actions" hidden><button id="bulk" data-icon="device" data-t="bulk"></button><label class="layout" data-icon="grid"><select id="switch-view" data-t="layout"></select>
+</label>
+<details class="pop"><summary data-icon="tools" data-t="tools"></summary><div><button id="save" hidden data-t="save"></button><button id="remove" hidden data-t="remove"></button>
+<button id="playlist" data-t="playlist"></button><button id="offline" data-t="offline"></button><button id="export-ris" data-t="ris"></button><p id="export-scope" data-t="scope" hidden></p>
+</div></details></div></div>
+<div id="panel" hidden><button id="smart" data-t="smart"></button><button id="archiveToggle" data-t="archiveSearch"></button><div id="picker" hidden>
+<input id="findFeed" type="search" data-t="findFeed">
+<div id="chips"></div><div class="chipActions"><button id="randomFeeds" data-t="randomFeeds"></button>
+<button id="resetFeeds" data-t="resetFeeds"></button><button class="btn-important" id="applyFeeds"></button></div></div><select form="filters" name="folder" data-t="all"></select>
+<select form="filters" name="mode" hidden data-t="find"><option value="literal" data-t="literal"></option><option value="words" data-t="lexical"></option></select>
+<input form="filters" name="year" type="number" min="1000" max="9998" data-t="year" hidden>
+<label hidden><input form="filters" type="checkbox" name="doiOnly" value="1"><span data-t="doiOnly"></span></label>
+<select form="filters" name="chron" data-t="order"><option value="recent" data-t="recent"></option><option value="old" data-t="old"></option></select>
+<button form="filters" class="btn btn-important" data-t="find"></button><button form="filters" type="reset" data-t="clear"></button>
 <select id="group" data-t="allGroups" hidden></select><label id="topic-label"><span data-t="current"></span> <select id="topic" data-t="topics"></select></label>
-<p id="status" role="status"></p><a id="login" target="_blank" rel="noopener" data-t="login" hidden></a>
-<section class="papers"></section>
-<nav id="pager" hidden><button id="prev" data-t="prev"></button><span></span><button id="next" data-t="next"></button></nav>
+</div><button id="login" data-t="login" hidden></button>
+<button id="backFeed" hidden data-t="returnFeed"></button><button hidden id="activeTopic"></button><div id="selection"></div><section class="papers"></section>
+<nav id="pager" hidden><span role="status"></span><button id="next" data-t="next"></button></nav>
 </div></div><button id="up" hidden data-t="top"></button>
-<dialog id="reader"><header><button id="less" data-t="smaller"></button><button id="more" data-t="bigger"></button><button id="close" data-t="close"></button></header>
-<section></section><nav><button id="previousPaper" data-t="prev"></button><button id="nextPaper" data-t="next"></button></nav></dialog></main></body></html>
+<dialog id="album"><div class="albumPanel"><div class="albumTop"><button id="miniAudio" data-icon="down" data-t="miniAudio"></button><strong data-t="playing"></strong><button id="stopAlbum" data-icon="close" data-t="stop"></button></div>
+<div id="jacket"></div><div id="trackSource"></div><h2 id="trackName"></h2><progress id="timeline" value="0" max="1"></progress><div id="albumSlot"></div>
+<button id="advance" data-t="nextTrack"></button></div></dialog>
+<div id="audioDock" hidden><button id="fullAudio" data-t="fullAudio" data-icon="expand"></button><button id="prevAudio" data-icon="previousPaper" data-t="prevAudio"></button><button id="pauseAudio">Ⅱ</button><button id="nextAudio" data-icon="nextPaper" data-t="nextAudio"></button><select id="audioLang" data-t="audioLang"></select><select id="rate" data-t="speed"></select><button id="endAudio" data-icon="close" data-t="stop"></button><button id="resumeStart" data-t="resumeStart"></button><small id="sentence"></small></div>
+<dialog id="reader"><header><button id="less" data-t="smaller"></button><output id="size"></output><button id="more" data-t="bigger"></button><button id="talk" data-icon="sound" data-t="read"></button><button id="close" data-t="close"></button></header>
+<section></section><nav><button id="previousPaper" data-t="prev"></button><button id="nextPaper" data-t="next"></button></nav></dialog></main><dialog id="feedEdit"><h2 id="feedName"></h2><label><span data-t="moveTo"></span><select id="destination"></select></label><p role="status" id="moveError"></p><button class="btn-important" id="moveConfirm" data-t="move"></button> <button data-dismiss data-t="close"></button><p><a id="nativeEdit" target="_blank" rel="noopener" data-t="nativeEdit"></a></p></dialog><dialog id="addDialog"><form id="addForm" method="post">
+<h2 data-t="addFeed"></h2><p data-t="feedHint"></p>
+<input name="url_rss" placeholder="https://…" type="url" required pattern="https?://.+" aria-label="URL">
+<select name="category" data-t="all"></select>
+<p id="addMsg" role="status"></p><button class="btn-important" data-t="subscribe"></button><button type="button" data-dismiss data-t="close"></button>
+</form></dialog>
+<dialog id="work14" class="sheet"><button data-dismiss data-t="close"></button><div id="workBody"></div></dialog>
+<dialog id="first" class="sheet" aria-labelledby="firstTitle">
+<div class="land"><img src="icon.svg" width="42" alt=""></div>
+<h2 id="firstTitle" data-t="first"></h2><p data-t="firstHelp"></p>
+<button id="firstImport" class="btn-important" data-t="bring"></button><button id="firstAdd" data-t="addFeed"></button>
+<p data-t="firstTips"></p><button data-dismiss data-t="begin"></button></dialog>
+<dialog id="opml" class="sheet" aria-labelledby="opTitle"><h2 id="opTitle" data-t="bring"></h2>
+<p data-t="opHelp"></p><input type="file" id="opFile" accept=".xml,.opml,text/xml,application/xml" aria-label="OPML">
+<small data-t="opNote"></small><p role="status" id="opStatus"></p><div id="opPreview"></div>
+<button id="opSubmit" class="btn-important" data-t="opConfirm" disabled></button><button id="opClose" data-dismiss data-t="close"></button></dialog>
+<dialog id="prefs" class="sheet">
+<h2 data-t="prefs"></h2>
+<label><span data-t="spoken"></span><select id="spoken"><option value="auto" data-t="automatic"></option><option value="fr-FR">Français</option><option value="en-GB">English</option></select></label>
+<label>Français<select id="fr-FR"></select></label><label>English<select id="en-GB"></select></label>
+<label class="pref14"><input type="checkbox" id="groupDoi"><span data-t="groupDoi"></span></label>
+<label class="pref14"><input type="checkbox" id="oaAuto"><span data-t="oaAuto"></span></label><small data-t="oaHint"></small>
+<h3 data-t="offlineTitle"></h3><p data-t="privateHelp"></p>
+<form id="security"><div id="newPhrase"><small data-t="lost"></small>
+<input type="password" id="pass1" data-t="phrase" minlength="10" autocomplete="new-password" required>
+<input type="password" id="pass2" data-t="againPhrase" minlength="10" autocomplete="new-password" required></div>
+<p role="status" id="prefMsg"></p><button id="changeKey" class="btn-important"></button>
+<button type="button" data-dismiss data-t="close"></button></form></dialog>
+<dialog id="invitation" class="sheet"><h2 data-t="invite"></h2><a id="createUser" target="_blank" rel="noopener" data-t="createUser"></a>
+<p data-t="inviteHelp"></p><input readonly id="loginURL" aria-label="URL">
+<a id="emailLink" class="btn btn-important" data-t="mailLink"></a><button id="copyLink" data-t="copyLink"></button><button data-dismiss data-t="close"></button></dialog>
+<div id="notices"><button hidden id="applyVersion" data-t="updateReady"></button>
+<div id="installHint" hidden><img src="icon.svg" width="28" alt=""><button id="quickInstall" data-t="install"></button><button data-t="close" data-icon="close" id="laterInstall"></button></div></div>
+<dialog id="homeApp" class="sheet"><img src="icon.svg" width="56" alt=""><h2 data-t="addHome"></h2><p data-t="homeHint"></p><p id="manualInstall"></p>
+<button class="btn-important" id="installNow" data-t="install"></button><button data-dismiss data-t="later"></button></dialog>
+<dialog id="vault"><form id="openVault" method="post">
+<h2 data-t="offlineTitle"></h2><p data-t="vaultHelp"></p>
+<input type="password" name="phrase" minlength="10" required autocomplete="off" data-t="phrase">
+<p id="vaultMsg" role="status"></p><button class="btn-important" data-t="unlock"></button><button type="button" data-dismiss data-t="close"></button>
+</form></dialog>
+<dialog id="sampleReader"><button data-dismiss data-t="close"></button><h2></h2><p></p><button id="sampleLogin" class="btn-important" data-t="connectMe"></button></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

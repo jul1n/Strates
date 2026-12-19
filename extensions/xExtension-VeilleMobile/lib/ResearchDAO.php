@@ -192,7 +192,7 @@ final class VeilleMobileDAO extends Minz_ModelPdo {
 	}
 
 	/** @return Generator<int,array<string,mixed>> */
-	public function records(string $term = '', bool $words = false, int $limit = 0, int $offset = 0, int $year = 0, string $sort = '', bool $doiOnly = false): Generator {
+	public function records(string $term = '', bool $words = false, int $limit = 0, int $offset = 0, int $year = 0, string $sort = '', bool $doiOnly = false, ?int &$total = null): Generator {
 		$this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$this->resolve();
 		$pg = $this->pdo->dbType() === 'pgsql';
@@ -218,6 +218,14 @@ final class VeilleMobileDAO extends Minz_ModelPdo {
 			$args[] = (new DateTimeImmutable("$year-01-01 UTC"))->getTimestamp();
 			$args[] = (new DateTimeImmutable(($year + 1) . '-01-01 UTC'))->getTimestamp();
 			$args[] = '%"published":"' . $year . '%';
+		}
+		if ($offset === 0 && func_num_args() >= 8) {
+			if ($pg || $term === '') {
+				$counter = $this->pdo->prepare(str_replace('SELECT * FROM', 'SELECT COUNT(DISTINCT work_key) FROM', $sql));
+				if ($counter && $counter->execute($args)) $total = (int)$counter->fetchColumn();
+			} else {
+				$total = iterator_count($this->records($term, false, 0, 0, $year, '', $doiOnly));
+			}
 		}
 		if ($sort !== '') {
 			$direction = $sort === 'old' ? 'ASC' : 'DESC';

@@ -1,3 +1,26 @@
+# Strates 0.15 · Lecteur web FreshRSS
+
+Le lecteur mobile et PC se trouve dans `clients/veille/`. Le script de version reste hors du répertoire public.
+
+## Depuis la version 0.5 de cette branche
+
+1. Sauvegarder la webapp, les données FreshRSS et l’extension. Intégrer le répertoire complet `extensions/xExtension-VeilleMobile/`, y compris ReaderBlocks.php, ResearchDAO.php et veilleController.php. Reconstruire le conteneur FreshRSS si l’extension est intégrée à l’image. Conserver les réglages locaux.
+2. Activer Veille Mobile pour chaque compte concerné. Vérifier la persistance du répertoire privé de chaque utilisateur. Les notes envoyées au serveur y sont stockées dans strates-notes.json et doivent être incluses dans les sauvegardes.
+3. Servir uniquement le contenu de `clients/veille/` sur la même origine HTTPS que FreshRSS. Adapter config.js puis lancer `python3 version.py 0.15.0` depuis clients avant publication. Publier sw.js en dernier. Ne pas effacer les données du navigateur.
+4. Vérifier la connexion, la liste des flux, les actions de lecture, les notes et le fonctionnement hors ligne avec un compte de test.
+
+## Depuis la version 0.14
+
+Suivre [le guide de mise à jour et de prise en main](Strates_0.15_Installation.md). Aucun changement du cœur FreshRSS.
+
+Les nouvelles copies hors ligne sont accessibles à toute personne utilisant le même profil du navigateur par défaut. Activer la protection dans les réglages sur un appareil partagé. Les notes locales et celles envoyées au serveur sont distinctes. Les recherches scientifiques externes transmettent le titre ou le DOI selon la fonction utilisée.
+
+---
+
+## Documentation historique de la version 0.5 et de la passerelle MCP
+
+Les indications suivantes décrivent la version 0.5. Les instructions ci-dessus prévalent pour la webapp actuelle.
+
 # Strates 0.5 · Guide du lecteur et de la passerelle MCP
 
 18 décembre 2026 · [Branche mobile](https://github.com/jul1n/FreshRSS/tree/mobile) · Version de développement

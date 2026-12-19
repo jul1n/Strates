@@ -34,17 +34,17 @@ async function read(s,record) {
 	const bytes=await crypto.subtle.decrypt(encryption(s.owner,record.iv),s.key,record.bytes);
 	return JSON.parse(new TextDecoder().decode(bytes));
 }
-async function write(s,data,changes=[]) {
+async function write(s,data,changes=[],expected=session) {
 	const iv=random(12);
 	const bytes=await crypto.subtle.encrypt(encryption(s.owner,iv),s.key,encode(JSON.stringify(data)));
-	if(session!==s && session!==null) throw Error();
+	if(session!==expected) throw Error();
 	await storage('readwrite',store=>{
 		for(const [id,value] of changes) {
 			const key=[s.owner,id];
 			if(value) store.put(value,key);
 			else store.delete(key);
 		}
-		return store.put({bytes,iv,salt:s.salt},s.owner);
+		return store.put({bytes,iv,salt:s.salt,deviceKey:s.auto?s.key:undefined},s.owner);
 	});
 	return bytes.byteLength;
 }
@@ -84,7 +84,7 @@ function access(operation) {
 		const before=data.queue.slice();
 		const changes=[];
 		const changed=operation && await operation(data,changes,s);
-		const size=changed ? await write(s,data,changes) : record.bytes.byteLength;
+		const size=changed ? await write(s,data,changes,s) : record.bytes.byteLength;
 		if(session!==s) throw Error();
 		const content=data.items.reduce((n,r)=>n+(r.files||[]).reduce((a,b)=>a+b.size,0),0);
 		return {...data,size:size+content,before};
@@ -192,4 +192,38 @@ export async function file(file) {
 	const clear=await crypto.subtle.decrypt(encryption(s.owner+file.id,record.iv),s.key,record.bytes);
 	if(session!==s) throw Error();
 	return new Blob([clear],{type:file.type});
+}
+
+export const automatic=()=>!!session?.auto;
+const localKey=()=>crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+export function autoOpen(owner,create=false) {
+ return lock(async()=>{
+  if(!owner)return false;
+  if(session)return session.owner===owner;
+  const record=await get(owner);
+  if(record?!record.deviceKey:!create)return false;
+  const s={owner,auto:true,key:record?.deviceKey||await localKey(),salt:record?.salt||random(16)};
+  if(record)await read(s,record);
+  else await write(s,{items:[],queue:[],saved:0,synced:0,gone:0});
+  localStorage.setItem(namespace,owner);
+  session=s;
+  return true;
+ });
+}
+export function protect(secret){
+ const s=session;
+ return lock(async()=>{
+  if(!s||session!==s||(secret&&secret.length<10))throw Error();
+  const data=await read(s,await get(s.owner));
+  const salt=random(16),changes=[];
+  const next={owner:s.owner,salt,auto:!secret,key:secret?await keyFor(secret,salt):await localKey()};
+  for(const item of data.items)for(const f of item.files||[]){
+   const prev=await get([s.owner,f.id]),iv=random(12);
+   const clear=await crypto.subtle.decrypt(encryption(s.owner+f.id,prev.iv),s.key,prev.bytes);
+   const bytes=await crypto.subtle.encrypt(encryption(s.owner+f.id,iv),next.key,clear);
+   changes.push([f.id,{bytes,iv}]);
+  }
+  await write(next,data,changes,s);
+  session=next;
+ });
 }

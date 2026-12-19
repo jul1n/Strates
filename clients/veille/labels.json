@@ -64,8 +64,8 @@
     "en": "Stop"
   },
   "ris": {
-    "fr": "Exporter en RIS",
-    "en": "Export RIS"
+    "fr": "Exporter pour Zotero (.ris)",
+    "en": "Export for Zotero (.ris)"
   },
   "page": {
     "fr": "Page",
@@ -120,24 +120,24 @@
     "en": "Read offline · HTML"
   },
   "scope": {
-    "fr": "Export de la sélection ou, par défaut, de la page. Les fichiers restent sur cet appareil après déconnexion.",
-    "en": "Export selected items or the current page. Files remain on this device after logout."
+    "fr": "Export des articles sélectionnés ou de tous les articles chargés. Les fichiers restent sur cet appareil après déconnexion.",
+    "en": "Export selected or loaded articles. Files remain on this device after logout."
   },
   "feeds": {
-    "fr": "Flux",
-    "en": "Feeds"
+    "fr": "Ma veille",
+    "en": "My feed"
   },
   "unread": {
     "fr": "Non lus",
     "en": "Unread"
   },
   "stars": {
-    "fr": "Favoris",
-    "en": "Starred"
+    "fr": "Enregistrés",
+    "en": "Saved"
   },
   "library": {
-    "fr": "Bibliothèque",
-    "en": "Library"
+    "fr": "Archives",
+    "en": "Archives"
   },
   "reader": {
     "fr": "Veille",
@@ -164,8 +164,8 @@
     "en": "Failed, retry"
   },
   "rssquery": {
-    "fr": "Rechercher dans les flux",
-    "en": "Search feeds"
+    "fr": "Rechercher un article, un auteur…",
+    "en": "Search articles, authors…"
   },
   "all": {
     "fr": "Tous les dossiers",
@@ -240,8 +240,8 @@
     "en": "Local passphrase · 10 characters minimum"
   },
   "hint": {
-    "fr": "Sur un appareil personnel, créez une phrase distincte de votre mot de passe. Sans elle, les données locales sont irrécupérables. Limite de 500 notices.",
-    "en": "Use a personal device and a separate passphrase. Local data cannot be recovered without it. Limit of 500 items."
+    "fr": "Réglages → Lecture et hors ligne",
+    "en": "Settings → Reading and offline"
   },
   "forget": {
     "fr": "Effacer les notices et les actions en attente de ce compte sur cet appareil ?",
@@ -304,8 +304,8 @@
     "en": "Matched terms"
   },
   "current": {
-    "fr": "Filtre sur cette page",
-    "en": "Filter this page"
+    "fr": "Thème des articles chargés",
+    "en": "Topic of loaded articles"
   },
   "localFilter": {
     "fr": "Filtre sur les notices enregistrées",
@@ -416,8 +416,8 @@
     "en": "Download PDF"
   },
   "queries": {
-    "fr": "Recherches enregistrées",
-    "en": "Saved searches"
+    "fr": "Dossiers intelligents",
+    "en": "Smart folders"
   },
   "rules": {
     "fr": "Mes règles thématiques",
@@ -444,12 +444,12 @@
     "en": "Save current filters"
   },
   "privateHelp": {
-    "fr": "Déverrouillez le stockage local pour conserver des recherches, règles, notes et documents.",
-    "en": "Unlock local storage for saved searches, rules, notes and files."
+    "fr": "Par défaut, toute personne utilisant ce profil du navigateur peut lire les copies locales. Active une phrase secrète sur un appareil partagé.",
+    "en": "By default anyone using this browser profile can read local copies. Use a passphrase on shared devices."
   },
   "edit": {
-    "fr": "Modifier",
-    "en": "Edit"
+    "fr": "Gérer le flux",
+    "en": "Manage feed"
   },
   "bigger": {
     "fr": "Agrandir",
@@ -478,5 +478,737 @@
   "replace": {
     "fr": "Remplacer cet élément ?",
     "en": "Replace this item?"
+  },
+  "deviceTab": {
+    "fr": "Hors ligne",
+    "en": "Offline"
+  },
+  "nav": {
+    "fr": "Navigation",
+    "en": "Navigation"
+  },
+  "themes": {
+    "fr": "Thématiques",
+    "en": "Topics"
+  },
+  "filters": {
+    "fr": "Filtres",
+    "en": "Filters"
+  },
+  "tools": {
+    "fr": "Outils",
+    "en": "Tools"
+  },
+  "latest": {
+    "fr": "Publications",
+    "en": "Publications"
+  },
+  "moreInfo": {
+    "fr": "Détails",
+    "en": "Details"
+  },
+  "menu": {
+    "fr": "Menu",
+    "en": "Menu"
+  },
+  "overview": {
+    "fr": "Toutes",
+    "en": "All"
+  },
+  "view": {
+    "fr": "Affichage",
+    "en": "View"
+  },
+  "allFeeds": {
+    "fr": "Tous les flux",
+    "en": "All feeds"
+  },
+  "whole": {
+    "fr": "Tout le dossier",
+    "en": "Whole folder"
+  },
+  "other": {
+    "fr": "Autres",
+    "en": "Other"
+  },
+  "site": {
+    "fr": "Ouvrir sur le site",
+    "en": "Open original"
+  },
+  "play": {
+    "fr": "Charger la vidéo",
+    "en": "Load video"
+  },
+  "videoLink": {
+    "fr": "Voir la vidéo sur le site",
+    "en": "Watch on site"
+  },
+  "noText": {
+    "fr": "Aucun texte fourni. Consulter le site d’origine.",
+    "en": "No text available. Visit the original site."
+  },
+  "pageCount": {
+    "fr": "Articles chargés",
+    "en": "Loaded articles"
+  },
+  "hideImages": {
+    "fr": "Masquer les images distantes",
+    "en": "Hide remote images"
+  },
+  "showImages": {
+    "fr": "Afficher les images distantes",
+    "en": "Show remote images"
+  },
+  "panorama": {
+    "fr": "Panorama",
+    "en": "Panorama"
+  },
+  "findFeed": {
+    "fr": "Chercher un flux…",
+    "en": "Find a feed…"
+  },
+  "apply": {
+    "fr": "Appliquer",
+    "en": "Apply"
+  },
+  "randomFeeds": {
+    "fr": "Au hasard × 3",
+    "en": "Shuffle × 3"
+  },
+  "resetFeeds": {
+    "fr": "Désélectionner",
+    "en": "Deselect all"
+  },
+  "unpick": {
+    "fr": "Retirer",
+    "en": "Remove"
+  },
+  "combo": {
+    "fr": "Flux choisis",
+    "en": "Selected feeds"
+  },
+  "everything": {
+    "fr": "Tous",
+    "en": "All"
+  },
+  "subscriptions": {
+    "fr": "Abonnements",
+    "en": "Subscriptions"
+  },
+  "resetSource": {
+    "fr": "Retirer le filtre de source ×",
+    "en": "Clear source filter ×"
+  },
+  "end": {
+    "fr": "Fin des publications",
+    "en": "End of feed"
+  },
+  "loadMore": {
+    "fr": "Charger la suite",
+    "en": "Load more"
+  },
+  "archiveHelp": {
+    "fr": "Références conservées sur le serveur. Le texte complet est disponible tant que le flux le conserve.",
+    "en": "References retained on the server. Full text is available while the feed retains it."
+  },
+  "deviceHelp": {
+    "fr": "Articles enregistrés sur cet appareil pour les lire sans connexion.",
+    "en": "Articles saved on this device for offline reading."
+  },
+  "welcome": {
+    "fr": "La curiosité prend du relief.",
+    "en": "Curiosity finds its footing."
+  },
+  "motto": {
+    "fr": "Tes lectures, couche après couche.",
+    "en": "Your reading, layer by layer."
+  },
+  "connectMe": {
+    "fr": "Bon retour !",
+    "en": "Welcome back!"
+  },
+  "account": {
+    "fr": "Identifiant FreshRSS",
+    "en": "FreshRSS username"
+  },
+  "password": {
+    "fr": "Mot de passe",
+    "en": "Password"
+  },
+  "stay": {
+    "fr": "Rester connecté sur cet appareil",
+    "en": "Stay signed in on this device"
+  },
+  "openFeed": {
+    "fr": "Retrouver ma veille →",
+    "en": "Open my feed →"
+  },
+  "demoTitle": {
+    "fr": "La gazette imaginaire · Démo",
+    "en": "The imaginary gazette · Demo"
+  },
+  "source1": {
+    "fr": "Le Pieu du jour",
+    "en": "The Daily Pile"
+  },
+  "source2": {
+    "fr": "Béton Magazine",
+    "en": "Concrete Weekly"
+  },
+  "source3": {
+    "fr": "La Gazette des ponts",
+    "en": "The Bridge Gazette"
+  },
+  "joke1": {
+    "fr": "Un géotechnicien demande du concret. On lui livre 12 m³ de béton.",
+    "en": "Engineer asks for concrete evidence, receives twelve cubic metres"
+  },
+  "joke2": {
+    "fr": "Après 28 jours de réflexion, le béton se dit prêt à prendre ses responsabilités",
+    "en": "After 28 days of reflection, concrete is ready to carry its weight"
+  },
+  "joke3": {
+    "fr": "Un pont refuse de faire le pont et assure le trafic tout le week-end",
+    "en": "Bridge refuses to take a long weekend, stays open to traffic"
+  },
+  "story1": {
+    "fr": "« Je voulais juste les résultats du sondage », précise l’ingénieur. Le laborantin, très professionnel, a tout de même préparé six éprouvettes. La réunion se tiendra désormais sur la dalle.",
+    "en": "“I just wanted the survey results,” the engineer explained. The next meeting will take place on the new slab."
+  },
+  "story2": {
+    "fr": "Interrogé à la sortie du laboratoire, le jeune béton a reconnu avoir subi une forte pression. « J’ai tenu bon grâce au soutien de toute l’armature. »",
+    "en": "Leaving the lab, the young concrete admitted feeling under pressure. “I owe it all to my supporting steel.”"
+  },
+  "story3": {
+    "fr": "Les deux rives se félicitent de cet engagement. Le viaduc, lui, aimerait surtout qu’on arrête de lui demander comment il gère la tension.",
+    "en": "Both banks applauded the decision. The viaduct politely asked everyone to stop asking how it handles tension."
+  },
+  "sampleRead": {
+    "fr": "Lire la brève",
+    "en": "Read story"
+  },
+  "loginError": {
+    "fr": "Connexion non confirmée. Vérifie tes identifiants ou ouvre FreshRSS puis actualise ici.",
+    "en": "Could not confirm sign-in. Check your credentials or open FreshRSS and refresh here."
+  },
+  "connectionHint": {
+    "fr": "Serveur indisponible ou session expirée. La démo reste accessible.",
+    "en": "Server unavailable or session expired. Demo still available."
+  },
+  "addFeed": {
+    "fr": "＋ Ajouter un flux",
+    "en": "＋ Add a feed"
+  },
+  "feedHint": {
+    "fr": "Colle l’adresse du flux RSS ou Atom et choisis son dossier.",
+    "en": "Paste an RSS or Atom URL and select a folder."
+  },
+  "subscribe": {
+    "fr": "Ajouter",
+    "en": "Subscribe"
+  },
+  "added": {
+    "fr": "Abonnement ajouté",
+    "en": "Subscribed"
+  },
+  "feedError": {
+    "fr": "Ajout non confirmé. Vérifie l’adresse et les doublons dans FreshRSS.",
+    "en": "Could not confirm subscription. Check the URL and duplicates in FreshRSS."
+  },
+  "download": {
+    "fr": "Télécharger cet article",
+    "en": "Download this article"
+  },
+  "bulk": {
+    "fr": "Télécharger tous les articles chargés",
+    "en": "Download all loaded articles"
+  },
+  "downloaded": {
+    "fr": "Articles disponibles hors ligne",
+    "en": "Articles available offline"
+  },
+  "available": {
+    "fr": "Téléchargé · Mettre à jour",
+    "en": "Downloaded · Update"
+  },
+  "limit": {
+    "fr": "Échec du téléchargement. Vérifie l’espace libre et la limite de 500 articles.",
+    "en": "Download failed. Check free space and the 500 article limit."
+  },
+  "offlineTitle": {
+    "fr": "Lecture hors ligne",
+    "en": "Offline reading"
+  },
+  "vaultHelp": {
+    "fr": "Ces copies sont protégées. Saisis la phrase secrète de cet appareil.",
+    "en": "Enter this device’s passphrase to access protected copies."
+  },
+  "noVoice": {
+    "fr": "Aucune voix disponible. Vérifie les réglages de synthèse vocale de ton navigateur.",
+    "en": "No voice available. Check browser speech settings."
+  },
+  "voiceConsent": {
+    "fr": "Cette voix peut envoyer le texte au service vocal du navigateur. Continuer ?",
+    "en": "This voice may send text to a speech service. Continue?"
+  },
+  "tipsTitle": {
+    "fr": "Aide à la recherche",
+    "en": "Search help"
+  },
+  "commands": {
+    "fr": "/   Placer le curseur ici\nintitle:pieux   Chercher dans le titre\nauthor:Martin   Filtrer par auteur\n\"béton armé\"   Expression exacte\n-intitle:emploi   Exclure un terme du titre",
+    "en": "/   Focus search\nintitle:piles   Search titles\nauthor:Martin   Match author\n\"deep foundation\"   Exact phrase\n-intitle:jobs   Exclude from title"
+  },
+  "archiveCommands": {
+    "fr": "Rechercher un auteur, un titre ou un DOI. Dans Filtres, préciser l’année et le mode de recherche.",
+    "en": "Search by author, title or DOI. Use Filters to set the year and search mode."
+  },
+  "offlineCommands": {
+    "fr": "Recherche de texte dans les copies locales, les notes et les citations.",
+    "en": "Search local articles, notes and quotes."
+  },
+  "archiveSearch": {
+    "fr": "Rechercher dans les archives",
+    "en": "Search the archive"
+  },
+  "returnFeed": {
+    "fr": "← Retour au fil",
+    "en": "← Back to feed"
+  },
+  "referenceOnly": {
+    "fr": "Référence bibliographique · Texte indisponible dans le flux",
+    "en": "Bibliographic record · Article unavailable in feed"
+  },
+  "moveTo": {
+    "fr": "Dossier de destination",
+    "en": "Destination folder"
+  },
+  "move": {
+    "fr": "Déplacer",
+    "en": "Move"
+  },
+  "moved": {
+    "fr": "Flux déplacé",
+    "en": "Feed moved"
+  },
+  "moveFail": {
+    "fr": "Déplacement non confirmé. Actualise pour vérifier.",
+    "en": "Move not confirmed. Refresh to check."
+  },
+  "nativeEdit": {
+    "fr": "Modifier le nom, l’adresse et les réglages dans FreshRSS ↗",
+    "en": "Edit name, URL and settings in FreshRSS ↗"
+  },
+  "total": {
+    "fr": "Total des résultats avant filtre thématique local",
+    "en": "Total before local topic filter"
+  },
+  "loaded": {
+    "fr": "affichés",
+    "en": "displayed"
+  },
+  "prefs": {
+    "fr": "Lecture et hors ligne",
+    "en": "Reading and offline"
+  },
+  "spoken": {
+    "fr": "Langue de lecture",
+    "en": "Reading language"
+  },
+  "automatic": {
+    "fr": "Automatique",
+    "en": "Automatic"
+  },
+  "protectOn": {
+    "fr": "Activer la protection",
+    "en": "Enable protection"
+  },
+  "protectOff": {
+    "fr": "Retirer la protection",
+    "en": "Remove protection"
+  },
+  "againPhrase": {
+    "fr": "Confirmer la phrase secrète",
+    "en": "Confirm passphrase"
+  },
+  "noMatch": {
+    "fr": "Les deux phrases doivent être identiques.",
+    "en": "Passphrases must match."
+  },
+  "lost": {
+    "fr": "10 caractères minimum. En cas d’oubli, les copies protégées seront irrécupérables.",
+    "en": "10 characters minimum. Protected copies cannot be recovered if you forget this phrase."
+  },
+  "later": {
+    "fr": "Plus tard",
+    "en": "Later"
+  },
+  "addHome": {
+    "fr": "Strates à portée de pouce",
+    "en": "Strates at your fingertips"
+  },
+  "homeHint": {
+    "fr": "Retrouve ta veille sur l’écran d’accueil et ouvre tes articles téléchargés même sans réseau.",
+    "en": "Add Strates to your home screen and read downloaded articles even when offline."
+  },
+  "iosHelp": {
+    "fr": "Dans Safari, touche Partager puis Sur l’écran d’accueil.",
+    "en": "In Safari tap Share, then Add to Home Screen."
+  },
+  "androidHelp": {
+    "fr": "Dans le menu du navigateur, choisis Installer l’application ou Ajouter à l’écran d’accueil si disponible.",
+    "en": "In your browser menu choose Install app or Add to Home screen if available."
+  },
+  "invite": {
+    "fr": "Inviter sur Strates",
+    "en": "Invite to Strates"
+  },
+  "createUser": {
+    "fr": "Créer un compte dans FreshRSS ↗",
+    "en": "Create an account in FreshRSS ↗"
+  },
+  "inviteHelp": {
+    "fr": "Active Veille Mobile pour ce compte. Transmets les identifiants séparément. Le lien ouvre la connexion habituelle.",
+    "en": "Enable Veille Mobile for this account. Share credentials separately. This link opens the usual login page."
+  },
+  "mailLink": {
+    "fr": "Préparer le courriel",
+    "en": "Draft email"
+  },
+  "copyLink": {
+    "fr": "Copier le lien",
+    "en": "Copy link"
+  },
+  "copiedLink": {
+    "fr": "Lien copié",
+    "en": "Link copied"
+  },
+  "mailText": {
+    "fr": "Bienvenue sur Strates ! Ouvre ce lien et connecte-toi avec tes identifiants FreshRSS.",
+    "en": "Welcome to Strates! Open this link and sign in with your FreshRSS credentials."
+  },
+  "first": {
+    "fr": "Bienvenue dans Strates",
+    "en": "Welcome to Strates"
+  },
+  "start": {
+    "fr": "Prêt à explorer ?",
+    "en": "Ready to explore?"
+  },
+  "firstHelp": {
+    "fr": "Tes abonnements FreshRSS sont déjà synchronisés. Pour reprendre ceux de Feedly ou d’un autre lecteur, importe son fichier OPML.",
+    "en": "Your FreshRSS subscriptions are synced. Bring your feeds from Feedly or another reader with an OPML file."
+  },
+  "firstTips": {
+    "fr": "Touche un titre pour lire. Le marque-page enregistre un article, la flèche vers le bas le garde sur cet appareil. Sur mobile, balaie la liste vers la droite pour voir les non lus, puis à nouveau pour remonter.",
+    "en": "Tap a title to read. Bookmark an article or use the down arrow for offline reading. On mobile swipe right for unread articles, then again to return to the top."
+  },
+  "guide": {
+    "fr": "Guide de démarrage",
+    "en": "Getting started"
+  },
+  "begin": {
+    "fr": "Commencer à lire",
+    "en": "Start reading"
+  },
+  "bring": {
+    "fr": "Importer mes flux",
+    "en": "Import my feeds"
+  },
+  "opHelp": {
+    "fr": "Exporte tes abonnements au format OPML depuis Feedly ou ton ancien lecteur. Choisis ensuite ce fichier ici. Seuls les abonnements RSS et les dossiers sont repris. Les favoris et l’historique de lecture restent dans l’ancien lecteur.",
+    "en": "Export your subscriptions as OPML in Feedly or your old reader. Choose that file here. Only RSS subscriptions and folders transfer. Stars and reading history stay in your previous reader."
+  },
+  "opNote": {
+    "fr": "Vérifie les sources avant de confirmer. En cas de doublon, le premier dossier est retenu. Les sous-dossiers sont regroupés par chemin.",
+    "en": "Review sources before confirming. The first folder wins for duplicates. Subfolders are flattened by path."
+  },
+  "opBad": {
+    "fr": "Fichier OPML illisible ou trop volumineux (2 Mo maximum).",
+    "en": "Invalid OPML file or file over 2 MB."
+  },
+  "opSkip": {
+    "fr": "Doublons ou déjà abonnés",
+    "en": "Duplicates or existing feeds"
+  },
+  "opInvalid": {
+    "fr": "Adresses ignorées",
+    "en": "Skipped addresses"
+  },
+  "opNew": {
+    "fr": "Flux à ajouter",
+    "en": "Feeds to add"
+  },
+  "opDone": {
+    "fr": "Nouveaux abonnements détectés",
+    "en": "New subscriptions detected"
+  },
+  "opFail": {
+    "fr": "Import non confirmé. Actualise les abonnements avant de réessayer.",
+    "en": "Import not confirmed. Refresh subscriptions before retrying."
+  },
+  "opConfirm": {
+    "fr": "Confirmer l’import",
+    "en": "Confirm import"
+  },
+  "opRoot": {
+    "fr": "Sans dossier",
+    "en": "No folder"
+  },
+  "opPending": {
+    "fr": "Adresses non confirmées, à vérifier après actualisation",
+    "en": "Unconfirmed addresses, check after refreshing"
+  },
+  "checkVersion": {
+    "fr": "Vérifier la version",
+    "en": "Check for updates"
+  },
+  "updateReady": {
+    "fr": "Mise à jour prête · Recharger",
+    "en": "Update ready · Reload"
+  },
+  "currentVersion": {
+    "fr": "Application à jour",
+    "en": "Up to date"
+  },
+  "publisherLink": {
+    "fr": "Accès éditeur ↗",
+    "en": "Publisher access ↗"
+  },
+  "seekAbstract": {
+    "fr": "Chercher le résumé",
+    "en": "Look up abstract"
+  },
+  "sendDoi": {
+    "fr": "La recherche transmet le DOI à Crossref.",
+    "en": "Lookup sends the DOI to Crossref."
+  },
+  "sendTitle": {
+    "fr": "La recherche transmet le titre à Crossref.",
+    "en": "Lookup sends the title to Crossref."
+  },
+  "noMatchPaper": {
+    "fr": "Aucune correspondance unique. Consulte le site d’origine.",
+    "en": "No unique match. Visit the original site."
+  },
+  "noAbstract": {
+    "fr": "Résumé indisponible sur Crossref. Essaie l’accès éditeur.",
+    "en": "No abstract in Crossref. Try publisher access."
+  },
+  "speed": {
+    "fr": "Vitesse de lecture",
+    "en": "Playback speed"
+  },
+  "pauseAudio": {
+    "fr": "Pause",
+    "en": "Pause"
+  },
+  "resumeAudio": {
+    "fr": "Reprendre",
+    "en": "Resume"
+  },
+  "prevAudio": {
+    "fr": "Phrase précédente",
+    "en": "Previous sentence"
+  },
+  "nextAudio": {
+    "fr": "Phrase suivante",
+    "en": "Next sentence"
+  },
+  "shared": {
+    "fr": "Note synchronisée",
+    "en": "Synced note"
+  },
+  "privacyNote": {
+    "fr": "Texte conservé sur ton serveur FreshRSS. Les notes locales restent séparées.",
+    "en": "Text stored on your FreshRSS server. Local notes remain separate."
+  },
+  "pushNote": {
+    "fr": "Enregistrer sur le serveur",
+    "en": "Save to server"
+  },
+  "fromDevice": {
+    "fr": "Reprendre ma note locale",
+    "en": "Use local note"
+  },
+  "remoteNote": {
+    "fr": "Version du serveur",
+    "en": "Server version"
+  },
+  "replaceRemote": {
+    "fr": "Remplacer la version du serveur ?",
+    "en": "Replace server version?"
+  },
+  "conflict": {
+    "fr": "Cette note a changé ailleurs. Compare les versions avant de valider.",
+    "en": "This note changed elsewhere. Compare before saving."
+  },
+  "noticeFrom": {
+    "fr": "Mise à jour de cet article",
+    "en": "Update to this paper"
+  },
+  "noticeFor": {
+    "fr": "Cet avis concerne",
+    "en": "This notice concerns"
+  },
+  "relatedNotice": {
+    "fr": "Avis lié",
+    "en": "Related notice"
+  },
+  "checkPaper": {
+    "fr": "Résumé et avis scientifiques",
+    "en": "Abstract and notices"
+  },
+  "oaFind": {
+    "fr": "Chercher un PDF libre",
+    "en": "Find open PDF"
+  },
+  "oaMissing": {
+    "fr": "Aucun lien PDF libre trouvé.",
+    "en": "No open PDF link found."
+  },
+  "oaPartial": {
+    "fr": "Recherche incomplète. Une source est indisponible.",
+    "en": "Incomplete search. A source is unavailable."
+  },
+  "oaHint": {
+    "fr": "Le DOI sera envoyé à OpenAlex et HAL.",
+    "en": "DOI sent to OpenAlex and HAL on request."
+  },
+  "oaAuto": {
+    "fr": "Chercher automatiquement un PDF libre à l’ouverture des articles avec DOI",
+    "en": "Automatically look up open PDFs for articles with a DOI"
+  },
+  "dupes": {
+    "fr": "Autres publications du même DOI",
+    "en": "More entries with this DOI"
+  },
+  "groupDoi": {
+    "fr": "Regrouper les doublons par DOI",
+    "en": "Group duplicates by DOI"
+  },
+  "smart": {
+    "fr": "Créer un dossier intelligent",
+    "en": "Create a smart folder"
+  },
+  "smartHelp": {
+    "fr": "Enregistre les filtres et la recherche en cours sur cet appareil. Le contenu est recalculé à chaque ouverture.",
+    "en": "Save the current filters and search on this device. Results refresh when opened."
+  },
+  "smartName": {
+    "fr": "Nom du dossier",
+    "en": "Folder name"
+  },
+  "queue": {
+    "fr": "File d’écoute",
+    "en": "Listening queue"
+  },
+  "enqueue": {
+    "fr": "Ajouter à la file d’écoute",
+    "en": "Add to listening queue"
+  },
+  "playAll": {
+    "fr": "Écouter la file",
+    "en": "Play queue"
+  },
+  "emptyQueue": {
+    "fr": "Ta file est vide",
+    "en": "Your queue is empty"
+  },
+  "playlist": {
+    "fr": "Ajouter la sélection ou la liste",
+    "en": "Add selection or list"
+  },
+  "health": {
+    "fr": "État des flux",
+    "en": "Feed health"
+  },
+  "quiet": {
+    "fr": "Sans publication depuis 60 jours",
+    "en": "No publication for 60 days"
+  },
+  "unknownDate": {
+    "fr": "Aucun article en base",
+    "en": "No stored articles"
+  },
+  "broken": {
+    "fr": "Erreur de collecte",
+    "en": "Fetch failed"
+  },
+  "healthy": {
+    "fr": "Publication récente",
+    "en": "Recent publication"
+  },
+  "activity": {
+    "fr": "Activité sur 30 jours",
+    "en": "30-day activity"
+  },
+  "opened": {
+    "fr": "articles distincts ouverts sur cet appareil",
+    "en": "distinct articles opened on this device"
+  },
+  "estimate": {
+    "fr": "de lecture estimée",
+    "en": "estimated reading time"
+  },
+  "resetStats": {
+    "fr": "Effacer ces statistiques",
+    "en": "Clear statistics"
+  },
+  "dashboard": {
+    "fr": "Activité et état des flux",
+    "en": "Activity and feed health"
+  },
+  "resumeStart": {
+    "fr": "Recommencer",
+    "en": "Start over"
+  },
+  "discardNote": {
+    "fr": "Quitter sans enregistrer la note ?",
+    "en": "Leave without saving this note?"
+  },
+  "fullAudio": {
+    "fr": "Lecteur plein écran",
+    "en": "Full-screen player"
+  },
+  "miniAudio": {
+    "fr": "Réduire le lecteur",
+    "en": "Minimize player"
+  },
+  "audioLang": {
+    "fr": "Langue de la voix",
+    "en": "Voice language"
+  },
+  "playing": {
+    "fr": "En écoute",
+    "en": "Now playing"
+  },
+  "guideOne": {
+    "fr": "Sur une publication, touche ⋯ puis « Ajouter à la file d’écoute ».",
+    "en": "On an article, tap ⋯ then Add to listening queue."
+  },
+  "guideTwo": {
+    "fr": "Pour ajouter plusieurs articles, utilise ⋯ près des filtres puis « Ajouter la sélection ou la liste ».",
+    "en": "To add several articles, use ⋯ by the filters, then Add selection or list."
+  },
+  "guideThree": {
+    "fr": "Touche la notification pour écouter tout de suite, ou reviens ici avec le casque. La file dure le temps de la session.",
+    "en": "Tap the notification to listen now or return here with the headphones. The queue lasts for this session."
+  },
+  "addedAudio": {
+    "fr": "Dans la file",
+    "en": "Queued"
+  },
+  "listenNow": {
+    "fr": "Écouter",
+    "en": "Play"
+  },
+  "nextTrack": {
+    "fr": "Article suivant dans la file",
+    "en": "Next queued article"
+  },
+  "rowTools": {
+    "fr": "Actions de l’article",
+    "en": "Article actions"
   }
 }
